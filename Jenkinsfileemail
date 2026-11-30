@@ -41,7 +41,7 @@ pipeline {
                       testResults: 'reports/results.xml'
 
                 emailext(
-                    to: 'imrantaurus2003@gmail.com',
+                    to: 'ashirkhan0493@gmail.com',
                     subject: "Selenium Test Results: ${currentBuild.currentResult} - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                     body: """
 Hello QA Team,
