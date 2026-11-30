@@ -10,6 +10,7 @@ def driver():
     os.makedirs(user_dir, exist_ok=True)
 
     options = Options()
+    options.binary_location = "/snap/bin/chromium"
     options.add_argument("--headless=new")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
