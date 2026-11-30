@@ -1,17 +1,20 @@
 import pytest
-import tempfile
+import os
+import uuid
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 
 @pytest.fixture
 def driver():
+    user_dir = f"/var/tmp/chrome-{uuid.uuid4()}"
+    os.makedirs(user_dir, exist_ok=True)
+
     options = Options()
     options.add_argument("--headless=new")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
     options.add_argument("--disable-gpu")
-    options.add_argument("--remote-debugging-port=9222")
-    options.add_argument(f"--user-data-dir={tempfile.mkdtemp()}")
+    options.add_argument(f"--user-data-dir={user_dir}")
 
     browser = webdriver.Chrome(options=options)
     yield browser
